@@ -1,5 +1,6 @@
 import activeRecord.DBCConnection;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -42,5 +43,27 @@ public class Personne {
         }
 
         return listes_personnes;
+    }
+
+    public Personne findById(int id) throws SQLException {
+        Personne personne = null;
+
+        System.out.println("***** AFFICHE PERSONNE 2***** ");
+        String SQLPrep = "SELECT * FROM Personne WHERE id=?;";
+        PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
+        prep1.setInt(1, id);
+        prep1.execute();
+        ResultSet rs = prep1.getResultSet();
+        // s'il y a un resultat
+        if (rs.next()) {
+            String nom = rs.getString("nom");
+            String prenom = rs.getString("prenom");
+            int id = rs.getInt("id");
+
+            personne = new Personne(nom, prenom);
+            personne.setId(id);
+
+        }
+        return personne;
     }
 }
