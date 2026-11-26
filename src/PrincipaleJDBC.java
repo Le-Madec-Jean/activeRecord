@@ -28,7 +28,7 @@ public class PrincipaleJDBC {
         try {
             // chargement du driver jdbc
             Class.forName("com.mysql.cj.jdbc.Driver");
-
+            /*
             // creation de la connection
             Properties connectionProps = new Properties();
             connectionProps.put("user", userName);
@@ -36,7 +36,10 @@ public class PrincipaleJDBC {
             String urlDB = "jdbc:mysql://" + serverName + ":";
             urlDB += portNumber + "/" + dbName;
             System.out.println(urlDB);
-            Connection connect = DriverManager.getConnection(urlDB, connectionProps);
+            Connection connect = DriverManager.getConnection(urlDB, connectionProps);*/
+
+            Connection connect = DBCConnection.getInstance().getConnection();
+
             //Connection connect = DriverManager.getConnection("jdbc:mysql://db4free.net/testpersonne","scruzlara", "root2014");
             // creation de la table Personne
             String createString = "CREATE TABLE Personne ( "
