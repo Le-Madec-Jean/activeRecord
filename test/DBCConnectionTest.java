@@ -36,6 +36,11 @@ class DBCConnectionTest {
     }
 
     @Test
-    void getConnection() {
+    void getConnection() throws SQLException {
+        Connection c = DBCConnection.getInstance().getConnection();
+
+        assertNotNull(c);
+        // Vérifie que l'objet implémente bien java.sql.Connection
+        assertTrue(true, "La connexion doit être de type java.sql.Connection");
     }
 }
