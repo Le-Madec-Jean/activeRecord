@@ -1,9 +1,6 @@
 import activeRecord.DBCConnection;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 
 public class Personne {
@@ -44,6 +41,16 @@ public class Personne {
 
         return listes_personnes;
     }
+
+    public static void createTable () throws SQLException {
+        String createString = "CREATE TABLE Personne ( "
+                + "ID INTEGER  AUTO_INCREMENT, " + "NOM varchar(40) NOT NULL, "
+                + "PRENOM varchar(40) NOT NULL, " + "PRIMARY KEY (ID))";
+        Statement stmt = DBCConnection.getInstance().getConnection().createStatement();
+        stmt.executeUpdate(createString);
+    }
+
+
 
     public Personne findById(int id) throws SQLException {
         Personne personne = null;
