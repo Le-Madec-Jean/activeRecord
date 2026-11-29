@@ -43,4 +43,23 @@ class DBCConnectionTest {
         // Vérifie que l'objet implémente bien java.sql.Connection
         assertTrue(true, "La connexion doit être de type java.sql.Connection");
     }
+
+    @Test
+    void testChangementBaseDeDonnees() throws SQLException {
+        Connection c = DBCConnection.getInstance().getConnection();
+        assertEquals("testpersonne", c.getCatalog(), "La base par défaut doit être testpersonne");
+
+        // Changement de base côté serveur MySQL
+        try (var stmt = c.createStatement()) {
+            stmt.execute("USE testpersonne2");
+            try (var rs = stmt.executeQuery("SELECT DATABASE()")) {
+                assertTrue(rs.next());
+                assertEquals("testpersonne2", rs.getString(1), "La base active doit maintenant être testpersonne2");
+            }
+            // Remise sur la base par défaut
+            stmt.execute("USE testpersonne");
+        }
+
+        assertSame(c, DBCConnection.getInstance().getConnection(), "L'objet Connection doit rester le même");
+    }
 }
