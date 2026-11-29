@@ -53,7 +53,7 @@ public class Personne {
     public static void deleteTable () throws SQLException {
         // suppression de la table personne
         String drop = "DROP TABLE Personne";
-        stmt = DBCConnection.getInstance().getConnection().createStatement();
+        Statement stmt = DBCConnection.getInstance().getConnection().createStatement();
         stmt.executeUpdate(drop);
     }
 
