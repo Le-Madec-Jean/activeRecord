@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class Personne {
     int id;
     String nom;
-    String prenom
+    String prenom;
 
     public Personne(String prenom, String nom) {
         this.prenom = prenom;
@@ -48,7 +48,7 @@ public class Personne {
     public Personne findById(int id) throws SQLException {
         Personne personne = null;
 
-        System.out.println("***** AFFICHE PERSONNE 2***** ");
+        System.out.println("***** AFFICHE PERSONNE ***** ");
         String SQLPrep = "SELECT * FROM Personne WHERE id=?;";
         PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
         prep1.setInt(1, id);
@@ -58,8 +58,24 @@ public class Personne {
         if (rs.next()) {
             String nom = rs.getString("nom");
             String prenom = rs.getString("prenom");
-            int id = rs.getInt("id");
+            personne = new Personne(nom, prenom);
+            personne.setId(id);
 
+        }
+        return personne;
+    }
+
+    public Personne findByName(String nom){
+        Personne personne = null;
+        String SQLPrep = "SELECT * FROM Personne WHERE nom=?;";
+        PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
+        prep1.setInt(1, id);
+        prep1.execute();
+        ResultSet rs = prep1.getResultSet();
+        // s'il y a un resultat
+        if (rs.next()) {
+            String nom = rs.getString("nom");
+            String prenom = rs.getString("prenom");
             personne = new Personne(nom, prenom);
             personne.setId(id);
 
