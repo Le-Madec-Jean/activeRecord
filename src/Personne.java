@@ -11,7 +11,7 @@ public class Personne {
     public Personne(String prenom, String nom) {
         this.prenom = prenom;
         this.nom = nom;
-        this.id =-1;
+        this.id = -1;
     }
 
     public void setId(int id) {
@@ -42,7 +42,7 @@ public class Personne {
         return listes_personnes;
     }
 
-    public static void createTable () throws SQLException {
+    public static void createTable() throws SQLException {
         String createString = "CREATE TABLE Personne ( "
                 + "ID INTEGER  AUTO_INCREMENT, " + "NOM varchar(40) NOT NULL, "
                 + "PRENOM varchar(40) NOT NULL, " + "PRIMARY KEY (ID))";
@@ -50,20 +50,44 @@ public class Personne {
         stmt.executeUpdate(createString);
     }
 
-    public static void deleteTable () throws SQLException {
+    public static void deleteTable() throws SQLException {
         // suppression de la table personne
         String drop = "DROP TABLE Personne";
         Statement stmt = DBCConnection.getInstance().getConnection().createStatement();
         stmt.executeUpdate(drop);
     }
 
-    public void delete () throws SQLException {
+    public void delete() throws SQLException {
+        if (this.id == -1) return;
         String SQLPrep = "DELETE FROM personne WHERE id = ?;";
         PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
         prep1.setInt(1, this.id);
         prep1.execute();
         this.id = -1;
         System.out.println("personne éffacé");
+    }
+
+    public void save() throws SQLException {
+        if (this.id != -1) {
+            String sqlPrep = "INSERT INTO personne (nom, prenom) VALUES (?, ?)";
+            PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
+            prep1.setString(1, this.nom);
+            prep1.setString(2, this.prenom);
+            prep1.executeUpdate();
+
+            // Récupération de l'id auto-incrémenté généré par MySQL
+            try (ResultSet rs = prep1.getGeneratedKeys()) {
+                if (rs.next()) {
+                    this.id = rs.getInt(1);
+                }
+            }
+        } else {
+            String sqlPrepU = "INSERT INTO personne (nom, prenom) VALUES (?, ?)";
+            PreparedStatement prep2 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrepU);
+            prep2.setString(1, this.nom);
+            prep2.setString(2, this.prenom);
+            prep2.executeUpdate();
+        }
     }
 
 
@@ -87,7 +111,7 @@ public class Personne {
         return personne;
     }
 
-    public Personne findByName(String nom){
+    public Personne findByName(String nom) {
         Personne personne = null;
         String SQLPrep = "SELECT * FROM Personne WHERE nom=?;";
         PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
