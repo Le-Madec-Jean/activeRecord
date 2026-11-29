@@ -69,7 +69,7 @@ public class Personne {
 
     public void save() throws SQLException {
         if (this.id != -1) {
-            String sqlPrep = "INSERT INTO personne (nom, prenom) VALUES (?, ?)";
+            String SQLPrep = "INSERT INTO personne (nom, prenom) VALUES (?, ?)";
             PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
             prep1.setString(1, this.nom);
             prep1.setString(2, this.prenom);
@@ -82,7 +82,7 @@ public class Personne {
                 }
             }
         } else {
-            String sqlPrepU = "INSERT INTO personne (nom, prenom) VALUES (?, ?)";
+            String SQLPrepU = "INSERT INTO personne (nom, prenom) VALUES (?, ?)";
             PreparedStatement prep2 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrepU);
             prep2.setString(1, this.nom);
             prep2.setString(2, this.prenom);
@@ -111,11 +111,11 @@ public class Personne {
         return personne;
     }
 
-    public Personne findByName(String nom) {
+    public Personne findByName(String nom_para) throws SQLException {
         Personne personne = null;
         String SQLPrep = "SELECT * FROM Personne WHERE nom=?;";
         PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
-        prep1.setInt(1, id);
+        prep1.setString(1, nom_para);
         prep1.execute();
         ResultSet rs = prep1.getResultSet();
         // s'il y a un resultat
