@@ -57,7 +57,14 @@ public class Personne {
         stmt.executeUpdate(drop);
     }
 
-
+    public void delete () throws SQLException {
+        String SQLPrep = "DELETE FROM personne WHERE id = ?;";
+        PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
+        prep1.setInt(1, this.id);
+        prep1.execute();
+        this.id = -1;
+        System.out.println("personne éffacé");
+    }
 
 
     public Personne findById(int id) throws SQLException {
