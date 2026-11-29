@@ -50,6 +50,14 @@ public class Personne {
         stmt.executeUpdate(createString);
     }
 
+    public static void deleteTable () throws SQLException {
+        // suppression de la table personne
+        String drop = "DROP TABLE Personne";
+        stmt = DBCConnection.getInstance().getConnection().createStatement();
+        stmt.executeUpdate(drop);
+    }
+
+
 
 
     public Personne findById(int id) throws SQLException {
