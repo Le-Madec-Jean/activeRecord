@@ -1,4 +1,64 @@
+import activeRecord.DBCConnection;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+
 import static org.junit.jupiter.api.Assertions.*;
+
 class PersonneTest {
-  
+
+    @BeforeEach
+    void setUp() throws SQLException {
+        DBCConnection.setNomDB("testpersonne2");
+        Connection connection = DBCConnection.getInstance().getConnection();
+        assertNotNull(connection, "La connexion à la base de données doit être établie");
+        Personne.createTable();
+    }
+
+    @AfterEach
+    void tearDown() throws SQLException {
+        DBCConnection.setNomDB("testpersonne2");
+        Personne.deleteTable();
+
+    }
+
+    @Test
+    void setId() {
+        Personne p = new Personne("Jean", "Dupont");
+        assertEquals(-1, p.id);
+
+        p.setId(42);
+        assertEquals(42, p.id);
+    }
+
+    @Test
+    void findALL() {
+    }
+
+    @Test
+    void createTable() {
+    }
+
+    @Test
+    void deleteTable() {
+    }
+
+    @Test
+    void delete() {
+    }
+
+    @Test
+    void save() {
+    }
+
+    @Test
+    void findById() {
+    }
+
+    @Test
+    void findByName() {
+    }
 }

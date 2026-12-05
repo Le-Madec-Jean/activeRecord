@@ -19,7 +19,7 @@ public class DBCConnection {
         //String portNumber = "3306";
         String portNumber = "3306"; // Port par défaut sur MAMP
         String tableName = "personne";
-        String dbName = "testpersonne";
+        String dbName = nomBD;
 
         // creation de la connection
         Properties connectionProps = new Properties();
