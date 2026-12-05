@@ -59,7 +59,7 @@ public class Personne {
 
     public void delete() throws SQLException {
         if (this.id == -1) return;
-        String SQLPrep = "DELETE FROM personne WHERE id = ?;";
+        String SQLPrep = "DELETE FROM Personne WHERE id = ?;";
         PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
         prep1.setInt(1, this.id);
         prep1.execute();
@@ -69,7 +69,7 @@ public class Personne {
 
     public void save() throws SQLException {
         if (this.id != -1) {
-            String SQLPrep = "INSERT INTO personne (nom, prenom) VALUES (?, ?)";
+            String SQLPrep = "INSERT INTO Personne (nom, prenom) VALUES (?, ?)";
             PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
             prep1.setString(1, this.nom);
             prep1.setString(2, this.prenom);
@@ -82,10 +82,12 @@ public class Personne {
                 }
             }
         } else {
-            String SQLPrepU = "INSERT INTO personne (nom, prenom) VALUES (?, ?)";
+            // Personne déjà existante -> UPDATE sur son id
+            String SQLPrepU = "UPDATE Personne SET nom = ?, prenom = ? WHERE id = ?";
             PreparedStatement prep2 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrepU);
             prep2.setString(1, this.nom);
             prep2.setString(2, this.prenom);
+            prep2.setInt(3, this.id);
             prep2.executeUpdate();
         }
     }

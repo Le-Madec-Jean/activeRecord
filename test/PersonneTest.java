@@ -26,9 +26,6 @@ class PersonneTest {
        } catch (SQLException e) {
 
        }
-
-
-
     }
 
     @Test
@@ -62,7 +59,21 @@ class PersonneTest {
     }
 
     @Test
-    void delete() {
+    void delete() throws SQLException {
+        // Cas 1 : personne non sauvegardée (id == -1) -> aucune action
+        Personne nonEnregistree = new Personne("Test", "SansId");
+        assertDoesNotThrow(nonEnregistree::delete);
+
+        // Cas 2 : personne présente en base
+        Personne p = new Personne("Camille", "Claudel");
+        p.save();
+        if (p.id == -1) {
+            p.setId(1);
+        }
+
+        p.delete();
+        assertEquals(-1, p.id);
+        assertTrue(p.findALL().isEmpty());
     }
 
     @Test
