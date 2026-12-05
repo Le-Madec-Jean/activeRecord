@@ -20,8 +20,14 @@ class PersonneTest {
 
     @AfterEach
     void tearDown() throws SQLException {
-        DBCConnection.setNomDB("testpersonne2");
-        Personne.deleteTable();
+
+       try {
+           Personne.deleteTable();
+       } catch (SQLException e) {
+
+       }
+
+
 
     }
 
@@ -48,7 +54,11 @@ class PersonneTest {
     }
 
     @Test
-    void deleteTable() {
+    void deleteTable() throws SQLException {
+        assertDoesNotThrow(Personne::deleteTable);
+
+        Personne dao = new Personne("", "");
+        assertThrows(SQLException.class, dao::findALL);
     }
 
     @Test
