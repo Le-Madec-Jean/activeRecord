@@ -39,7 +39,12 @@ class PersonneTest {
     }
 
     @Test
-    void createTable() {
+    void createTable() throws SQLException {
+        Personne.deleteTable();
+        assertDoesNotThrow(Personne::createTable);
+
+        Personne dao = new Personne("", "");
+        assertTrue(dao.findALL().isEmpty());
     }
 
     @Test
