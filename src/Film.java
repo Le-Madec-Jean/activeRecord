@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class Film {
     private String titre;
     private int id;
-     private int id_real;
+    private int id_real;
 
     public Film(String titre, Personne personne) {
         this.titre = titre;
@@ -21,7 +21,7 @@ public class Film {
         this.id_real = id_real;
     }
 
-    public Film findById(int id) throws SQLException {
+    static public Film findById(int id) throws SQLException {
         Film film = null;
 
         System.out.println("***** AFFICHE FILM ***** ");
@@ -38,5 +38,10 @@ public class Film {
 
         }
         return film;
+    }
+
+    public Personne getRealisateur(int id_real) throws SQLException {
+        Personne personne = Personne.findById(id_real);
+        return personne;
     }
 }

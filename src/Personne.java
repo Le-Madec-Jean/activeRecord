@@ -97,7 +97,7 @@ public class Personne {
     }
 
 
-    public Personne findById(int id) throws SQLException {
+    static public Personne findById(int id) throws SQLException {
         Personne personne = null;
 
         System.out.println("***** AFFICHE PERSONNE ***** ");
@@ -117,7 +117,7 @@ public class Personne {
         return personne;
     }
 
-    public Personne findByName(String nom_para) throws SQLException {
+    static public Personne findByName(String nom_para) throws SQLException {
         Personne personne = null;
         String SQLPrep = "SELECT * FROM Personne WHERE nom=?;";
         PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
