@@ -4,9 +4,9 @@ import java.sql.*;
 import java.util.ArrayList;
 
 public class Personne {
-    int id;
-    String nom;
-    String prenom;
+    private int id;
+    private String nom;
+    private String prenom;
 
     public Personne(String prenom, String nom) {
         this.prenom = prenom;
@@ -16,6 +16,10 @@ public class Personne {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public int getId(){
+        return this.id;
     }
 
     public ArrayList<Personne> findALL() throws SQLException {
