@@ -113,7 +113,17 @@ class PersonneTest {
     }
 
     @Test
-    void findById() {
+    void findById() throws SQLException {
+        Personne p = new Personne("Paul", "Verlaine");
+        p.save();
+
+        Personne trouve = p.findById(1);
+        assertNotNull(trouve);
+        assertEquals(1, trouve.id);
+        assertEquals("Verlaine", trouve.nom);
+        assertEquals("Paul", trouve.prenom);
+
+        assertNull(p.findById(999), "Un id inexistant doit retourner null");
     }
 
     @Test

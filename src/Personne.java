@@ -106,7 +106,7 @@ public class Personne {
         if (rs.next()) {
             String nom = rs.getString("nom");
             String prenom = rs.getString("prenom");
-            personne = new Personne(nom, prenom);
+            personne = new Personne(prenom, nom);
             personne.setId(id);
 
         }
@@ -124,7 +124,7 @@ public class Personne {
         if (rs.next()) {
             String nom = rs.getString("nom");
             String prenom = rs.getString("prenom");
-            personne = new Personne(nom, prenom);
+            personne = new Personne(prenom, nom);
             personne.setId(id);
 
         }
