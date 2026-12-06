@@ -33,7 +33,7 @@ public class Personne {
             String nom = rs.getString("nom");
             String prenom = rs.getString("prenom");
             int id = rs.getInt("id");
-            Personne personne = new Personne(nom, prenom);
+            Personne personne = new Personne(prenom, nom);
             personne.setId(id);
             listes_personnes.add(personne);
 
@@ -68,19 +68,19 @@ public class Personne {
     }
 
     public void save() throws SQLException {
-        if (this.id != -1) {
+        if (this.id == -1) {
             String SQLPrep = "INSERT INTO Personne (nom, prenom) VALUES (?, ?)";
-            PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
+            PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep, Statement.RETURN_GENERATED_KEYS);
             prep1.setString(1, this.nom);
             prep1.setString(2, this.prenom);
             prep1.executeUpdate();
 
             // Récupération de l'id auto-incrémenté généré par MySQL
-            try (ResultSet rs = prep1.getGeneratedKeys()) {
+            ResultSet rs = prep1.getGeneratedKeys();
                 if (rs.next()) {
                     this.id = rs.getInt(1);
                 }
-            }
+
         } else {
             // Personne déjà existante -> UPDATE sur son id
             String SQLPrepU = "UPDATE Personne SET nom = ?, prenom = ? WHERE id = ?";

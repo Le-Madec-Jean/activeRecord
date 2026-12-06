@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -77,7 +78,24 @@ class PersonneTest {
     }
 
     @Test
-    void save() {
+    void save() throws SQLException {
+        // Cas 1 : insertion d'une nouvelle personne (id == -1)
+        Personne p = new Personne("Lucas", "Bernard");
+        p.save();
+
+        assertNotEquals(-1, p.id, "L'id doit être mis à jour après l'insertion");
+        ArrayList<Personne> liste = p.findALL();
+        assertEquals(1, liste.size());
+        assertEquals("Bernard", liste.get(0).nom);
+        assertEquals("Lucas", liste.get(0).prenom);
+
+        // Cas 2 : mise à jour d'une personne existante (id != -1)
+        p.nom = "Durand";
+        p.save();
+
+        ArrayList<Personne> listeApresMaj = p.findALL();
+        assertEquals(1, listeApresMaj.size(), "La mise à jour ne doit pas créer de doublon");
+        assertEquals("Durand", listeApresMaj.get(0).nom);
     }
 
     @Test
