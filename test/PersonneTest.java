@@ -39,7 +39,21 @@ class PersonneTest {
     }
 
     @Test
-    void findALL() {
+    void findALL() throws SQLException {
+        Personne dao = new Personne("", "");
+        assertTrue(dao.findALL().isEmpty());
+
+        Personne p1 = new Personne("Jean", "Dupont");
+        Personne p2 = new Personne("Marie", "Curie");
+        p1.save();
+        p2.save();
+
+        ArrayList<Personne> resultat = dao.findALL();
+        assertEquals(2, resultat.size());
+        assertEquals("Dupont", resultat.get(0).nom);
+        assertEquals("Jean", resultat.get(0).prenom);
+        assertEquals("Curie", resultat.get(1).nom);
+        assertEquals("Marie", resultat.get(1).prenom);
     }
 
     @Test
