@@ -127,6 +127,16 @@ class PersonneTest {
     }
 
     @Test
-    void findByName() {
+    void findByName() throws SQLException {
+        Personne p = new Personne("Victor", "Hugo");
+        p.save();
+
+        Personne trouve = p.findByName("Hugo");
+        assertNotNull(trouve);
+        assertEquals(1, trouve.id);
+        assertEquals("Hugo", trouve.nom);
+        assertEquals("Victor", trouve.prenom);
+
+        assertNull(p.findByName("Inconnu"), "Un nom inexistant doit retourner null");
     }
 }
