@@ -1,3 +1,9 @@
+import activeRecord.DBCConnection;
+
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
 public class Film {
     private String titre;
     private int id;
@@ -13,5 +19,24 @@ public class Film {
         this.titre = titre;
         this.id = id;
         this.id_real = id_real;
+    }
+
+    public Film findById(int id) throws SQLException {
+        Film film = null;
+
+        System.out.println("***** AFFICHE FILM ***** ");
+        String SQLPrep = "SELECT * FROM Film WHERE id=?;";
+        PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
+        prep1.setInt(1, id);
+        prep1.execute();
+        ResultSet rs = prep1.getResultSet();
+        // s'il y a un resultat
+        if (rs.next()) {
+            String titre = rs.getString("titre");
+            int id_real = rs.getInt("id_real");
+            film = new Film(titre, id, id_real);
+
+        }
+        return film;
     }
 }
