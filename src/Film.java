@@ -58,7 +58,7 @@ public class Film {
     }
 
     public static void deleteTable() throws SQLException {
-        // suppression de la table personne
+        // suppression de la table Film
         String drop = "DROP TABLE Film";
         Statement stmt = DBCConnection.getInstance().getConnection().createStatement();
         stmt.executeUpdate(drop);
