@@ -14,6 +14,22 @@ public class Personne {
         this.id = -1;
     }
 
+    public String getNom() {
+        return nom;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public String getPrenom() {
+        return prenom;
+    }
+
+    public void setPrenom(String prenom) {
+        this.prenom = prenom;
+    }
+
     public void setId(int id) {
         this.id = id;
     }
@@ -22,7 +38,7 @@ public class Personne {
         return this.id;
     }
 
-    public ArrayList<Personne> findALL() throws SQLException {
+    public static ArrayList<Personne> findALL() throws SQLException {
 
         ArrayList<Personne> listes_personnes = new ArrayList<Personne>();
 
@@ -97,7 +113,7 @@ public class Personne {
     }
 
 
-    static public Personne findById(int id) throws SQLException {
+    public static Personne findById(int id) throws SQLException {
         Personne personne = null;
 
         System.out.println("***** AFFICHE PERSONNE ***** ");
@@ -117,7 +133,7 @@ public class Personne {
         return personne;
     }
 
-    static public Personne findByName(String nom_para) throws SQLException {
+     public static Personne findByName(String nom_para) throws SQLException {
         Personne personne = null;
         String SQLPrep = "SELECT * FROM Personne WHERE nom=?;";
         PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
@@ -126,6 +142,7 @@ public class Personne {
         ResultSet rs = prep1.getResultSet();
         // s'il y a un resultat
         if (rs.next()) {
+            int id = rs.getInt("id")
             String nom = rs.getString("nom");
             String prenom = rs.getString("prenom");
             personne = new Personne(prenom, nom);
