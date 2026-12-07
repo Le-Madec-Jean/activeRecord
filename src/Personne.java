@@ -142,7 +142,7 @@ public class Personne {
         ResultSet rs = prep1.getResultSet();
         // s'il y a un resultat
         if (rs.next()) {
-            int id = rs.getInt("id")
+            int id = rs.getInt("id");
             String nom = rs.getString("nom");
             String prenom = rs.getString("prenom");
             personne = new Personne(prenom, nom);

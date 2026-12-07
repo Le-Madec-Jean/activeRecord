@@ -16,61 +16,43 @@ class PersonneTest {
         DBCConnection.setNomDB("testpersonne2");
         Connection connection = DBCConnection.getInstance().getConnection();
         assertNotNull(connection, "La connexion à la base de données doit être établie");
+
+        try {
+            connection.createStatement().executeUpdate("DROP TABLE IF EXISTS Film");
+            Personne.deleteTable();
+        } catch (SQLException ignored) {
+        }
         Personne.createTable();
     }
 
     @AfterEach
-    void tearDown() throws SQLException {
-
-       try {
-           Personne.deleteTable();
-       } catch (SQLException e) {
-
-       }
+    void tearDown() {
+        try {
+            Personne.deleteTable();
+        } catch (SQLException ignored) {
+        }
     }
 
     @Test
     void setId() {
         Personne p = new Personne("Jean", "Dupont");
-        assertEquals(-1, p.id);
+        assertEquals(-1, p.getId());
 
         p.setId(42);
-        assertEquals(42, p.id);
-    }
-
-    @Test
-    void findALL() throws SQLException {
-        Personne dao = new Personne("", "");
-        assertTrue(dao.findALL().isEmpty());
-
-        Personne p1 = new Personne("Jean", "Dupont");
-        Personne p2 = new Personne("Marie", "Curie");
-        p1.save();
-        p2.save();
-
-        ArrayList<Personne> resultat = dao.findALL();
-        assertEquals(2, resultat.size());
-        assertEquals("Dupont", resultat.get(0).nom);
-        assertEquals("Jean", resultat.get(0).prenom);
-        assertEquals("Curie", resultat.get(1).nom);
-        assertEquals("Marie", resultat.get(1).prenom);
+        assertEquals(42, p.getId());
     }
 
     @Test
     void createTable() throws SQLException {
         Personne.deleteTable();
         assertDoesNotThrow(Personne::createTable);
-
-        Personne dao = new Personne("", "");
-        assertTrue(dao.findALL().isEmpty());
+        assertTrue(Personne.findALL().isEmpty());
     }
 
     @Test
     void deleteTable() throws SQLException {
         assertDoesNotThrow(Personne::deleteTable);
-
-        Personne dao = new Personne("", "");
-        assertThrows(SQLException.class, dao::findALL);
+        assertThrows(SQLException.class, Personne::findALL);
     }
 
     @Test
@@ -82,13 +64,11 @@ class PersonneTest {
         // Cas 2 : personne présente en base
         Personne p = new Personne("Camille", "Claudel");
         p.save();
-        if (p.id == -1) {
-            p.setId(1);
-        }
+        assertNotEquals(-1, p.getId());
 
         p.delete();
-        assertEquals(-1, p.id);
-        assertTrue(p.findALL().isEmpty());
+        assertEquals(-1, p.getId());
+        assertTrue(Personne.findALL().isEmpty());
     }
 
     @Test
@@ -97,19 +77,38 @@ class PersonneTest {
         Personne p = new Personne("Lucas", "Bernard");
         p.save();
 
-        assertNotEquals(-1, p.id, "L'id doit être mis à jour après l'insertion");
-        ArrayList<Personne> liste = p.findALL();
+        assertNotEquals(-1, p.getId(), "L'id doit être mis à jour après l'insertion");
+        ArrayList<Personne> liste = Personne.findALL();
         assertEquals(1, liste.size());
-        assertEquals("Bernard", liste.get(0).nom);
-        assertEquals("Lucas", liste.get(0).prenom);
+        assertEquals("Bernard", liste.get(0).getNom());
+        assertEquals("Lucas", liste.get(0).getPrenom());
 
         // Cas 2 : mise à jour d'une personne existante (id != -1)
-        p.nom = "Durand";
+        p.setNom("Durand");
+        p.setPrenom("Léo");
         p.save();
 
-        ArrayList<Personne> listeApresMaj = p.findALL();
+        ArrayList<Personne> listeApresMaj = Personne.findALL();
         assertEquals(1, listeApresMaj.size(), "La mise à jour ne doit pas créer de doublon");
-        assertEquals("Durand", listeApresMaj.get(0).nom);
+        assertEquals("Durand", listeApresMaj.get(0).getNom());
+        assertEquals("Léo", listeApresMaj.get(0).getPrenom());
+    }
+
+    @Test
+    void findALL() throws SQLException {
+        assertTrue(Personne.findALL().isEmpty());
+
+        Personne p1 = new Personne("Jean", "Dupont");
+        Personne p2 = new Personne("Marie", "Curie");
+        p1.save();
+        p2.save();
+
+        ArrayList<Personne> resultat = Personne.findALL();
+        assertEquals(2, resultat.size());
+        assertEquals("Dupont", resultat.get(0).getNom());
+        assertEquals("Jean", resultat.get(0).getPrenom());
+        assertEquals("Curie", resultat.get(1).getNom());
+        assertEquals("Marie", resultat.get(1).getPrenom());
     }
 
     @Test
@@ -117,13 +116,13 @@ class PersonneTest {
         Personne p = new Personne("Paul", "Verlaine");
         p.save();
 
-        Personne trouve = p.findById(1);
+        Personne trouve = Personne.findById(p.getId());
         assertNotNull(trouve);
-        assertEquals(1, trouve.id);
-        assertEquals("Verlaine", trouve.nom);
-        assertEquals("Paul", trouve.prenom);
+        assertEquals(p.getId(), trouve.getId());
+        assertEquals("Verlaine", trouve.getNom());
+        assertEquals("Paul", trouve.getPrenom());
 
-        assertNull(p.findById(999), "Un id inexistant doit retourner null");
+        assertNull(Personne.findById(999), "Un id inexistant doit retourner null");
     }
 
     @Test
@@ -131,12 +130,12 @@ class PersonneTest {
         Personne p = new Personne("Victor", "Hugo");
         p.save();
 
-        Personne trouve = p.findByName("Hugo");
+        Personne trouve = Personne.findByName("Hugo");
         assertNotNull(trouve);
-        assertEquals(1, trouve.id);
-        assertEquals("Hugo", trouve.nom);
-        assertEquals("Victor", trouve.prenom);
+        assertEquals(p.getId(), trouve.getId());
+        assertEquals("Hugo", trouve.getNom());
+        assertEquals("Victor", trouve.getPrenom());
 
-        assertNull(p.findByName("Inconnu"), "Un nom inexistant doit retourner null");
+        assertNull(Personne.findByName("Inconnu"), "Un nom inexistant doit retourner null");
     }
 }
