@@ -1,4 +1,5 @@
 import activeRecord.DBCConnection;
+import exception.RealisateurAbsentException;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -50,7 +51,7 @@ public class Film {
         String createString = "CREATE TABLE Film ( "
                 + "id INTEGER AUTO_INCREMENT, "
                 + "titre VARCHAR(40) NOT NULL, "
-                + "id_rea INTEGER DEFAULT NULL, "
+                + "id_real INTEGER DEFAULT NULL, "
                 + "PRIMARY KEY (id), "
                 + "FOREIGN KEY (id_rea) REFERENCES Personne(id))";
         Statement stmt = DBCConnection.getInstance().getConnection().createStatement();
@@ -62,5 +63,59 @@ public class Film {
         String drop = "DROP TABLE Film";
         Statement stmt = DBCConnection.getInstance().getConnection().createStatement();
         stmt.executeUpdate(drop);
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getTitre() {
+        return titre;
+    }
+
+    public void setTitre(String titre) {
+        this.titre = titre;
+    }
+
+    public int getId_real() {
+        return id_real;
+    }
+
+    public void setId_real(int id_real) {
+        this.id_real = id_real;
+    }
+
+    public void save() throws SQLException, RealisateurAbsentException {
+
+        if (this.id_real == -1) {
+            throw  new RealisateurAbsentException();
+        }
+
+        if (this.id == -1) {
+            String SQLPrep = "INSERT INTO Film (titre, id_real) VALUES (?, ?)";
+            PreparedStatement prep1 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep, Statement.RETURN_GENERATED_KEYS);
+            prep1.setString(1, this.titre);
+            prep1.setInt(2, this.id_real);
+            prep1.executeUpdate();
+
+            // Récupération de l'id auto-incrémenté généré par MySQL
+            ResultSet rs = prep1.getGeneratedKeys();
+            if (rs.next()) {
+                this.id = rs.getInt(1);
+            }
+
+        } else {
+            // Personne déjà existante -> UPDATE sur son id
+            String SQLPrepU = "UPDATE Film SET titre = ?, id_real = ? WHERE id = ?";
+            PreparedStatement prep2 = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrepU);
+            prep2.setString(1, this.titre);
+            prep2.setInt(2, this.id_real);
+            prep2.setInt(3, this.id);
+            prep2.executeUpdate();
+        }
     }
 }
