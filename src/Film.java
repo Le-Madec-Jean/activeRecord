@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 
 public class Film {
     private String titre;
@@ -117,5 +118,27 @@ public class Film {
             prep2.setInt(3, this.id);
             prep2.executeUpdate();
         }
+    }
+
+    public static ArrayList<Film> findByRealisateur(Personne p) throws SQLException, RealisateurAbsentException {
+        ArrayList<Film> films = new ArrayList<>();
+        if (p == null || p.getId() == -1) {
+            throw new RealisateurAbsentException();
+        }
+
+        String SQLPrep = "SELECT * FROM Film WHERE id_real = ?;";
+        PreparedStatement prep = DBCConnection.getInstance().getConnection().prepareStatement(SQLPrep);
+        prep.setInt(1, p.getId());
+        ResultSet rs = prep.executeQuery();
+
+        while (rs.next()) {
+            int id = rs.getInt("id");
+            String titre = rs.getString("titre");
+            Film film = new Film(titre, p);
+            film.setId(id);
+            films.add(film);
+        }
+
+        return films;
     }
 }
