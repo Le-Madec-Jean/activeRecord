@@ -54,7 +54,7 @@ public class Film {
                 + "titre VARCHAR(40) NOT NULL, "
                 + "id_real INTEGER DEFAULT NULL, "
                 + "PRIMARY KEY (id), "
-                + "FOREIGN KEY (id_rea) REFERENCES Personne(id))";
+                + "FOREIGN KEY (id_real) REFERENCES Personne(id))";
         Statement stmt = DBCConnection.getInstance().getConnection().createStatement();
         stmt.executeUpdate(createString);
     }
